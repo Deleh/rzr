@@ -19,6 +19,10 @@
               pname = "rzr";
               version = "main";
               src = self;
+              pyproject = true;
+              build-system = with pkgs; [
+                python3Packages.setuptools
+              ];
               propagatedBuildInputs = with pkgs; [
                 python3Packages.colour
                 python3Packages.openrazer
