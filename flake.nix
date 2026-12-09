@@ -1,5 +1,6 @@
 {
   description = "A simple command line frontend for OpenRazer";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
   outputs = { self, nixpkgs }@inputs:
     let
       forAllSystems = nixpkgs.lib.genAttrs nixpkgs.lib.platforms.unix;
@@ -17,7 +18,7 @@
           rzr =
             pkgs.python3Packages.buildPythonPackage {
               pname = "rzr";
-              version = "main";
+              version = "0.0.0";
               src = self;
               pyproject = true;
               build-system = with pkgs; [
